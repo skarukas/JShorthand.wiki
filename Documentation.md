@@ -1,5 +1,5 @@
 ## public `Wrapper` class* methods
-**Each `Wrapper` created is technically not an instance of a class because it's a callable object created within `makeWrapper()` rather than with the `new` keyword. It's technically an instance of `Function`, which is important because this may lead to property name conflicts (see **Known Issues** below).*
+**Each `Wrapper` created is technically not an instance of a class because it's a callable object created within `makeWrapper()` rather than with the `new` keyword. It's an instance of `Function`, which is important because this may lead to property name conflicts (see **Known Issues** below).*
 #### `.pass(targetObj?)`
 Returns the wrapped (if possible) return value of the last function, `$currValue`. If `targetObj` is specified, it will be wrapped instead of the last return value. However, beginning a separate wrapping statement is probably syntactically clearer.
 #### `.val()`
