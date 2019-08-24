@@ -1,5 +1,3 @@
-
-# Syntactical Use Cases
 Modifying an array:
 ```javascript
 // vanilla javascript
