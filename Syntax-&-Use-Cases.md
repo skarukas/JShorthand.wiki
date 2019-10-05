@@ -1,7 +1,7 @@
-// const makeWrapper = require('jshorthand');
-
 Modifying an array:
 ```javascript
+// const makeWrapper = require('jshorthand');
+
 // vanilla javascript
 var myArr = [6, 1, 2];
 myArr.push(9);
