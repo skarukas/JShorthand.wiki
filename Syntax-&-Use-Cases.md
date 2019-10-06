@@ -12,63 +12,56 @@ myArr.push(0.1);
 myArr.push(0.1);
 myArr.sort();
 myArr.splice(0, 2);
-console.log(myArr); // [0.1, 1, 2, 3, 4, 6, 9]
-
+console.log(myArr);
+```
+`[0.1, 1, 2, 3, 4, 6, 9]`
+```javascript
 // with wrapper
 var myArr = [6, 1, 2];
 makeWrapper(myArr)
     .push(9)(4)(3)(0.1)()()
     .sort()
     .splice(0, 2);
-console.log(myArr); // [0.1, 1, 2, 3, 4, 6, 9]
+console.log(myArr);
 ```
-
+`[0.1, 1, 2, 3, 4, 6, 9]`
 Logging many messages:
 ```javascript
 makeWrapper(console.log)
     ("First Message")
     ("Second Message")
     ("Third message");
-    
-// output:
-// First Message
-// Second Message
-// Third Message
+   ``` 
 ```
+> First Message
+> Second Message
+> Third Message
+```
+
 
 Repeatedly calling a function with the same arguments:
 ```javascript
 makeWrapper(console.log)("Hello, World")()();
-
-// output:
-// Hello, World
-// Hello, World
-// Hello, World
+```
+```
+> Hello, World
+> Hello, World
+> Hello, World
 ```
 
 Creating a table of test cases:
 ```javascript
-// takes a function as input and returns another function to be 
-//    immediately called with input and expected result as arguments
-function myCurriedAssertFunction(fn) {
-    var inner = function(input, expect) {
-        if (fn.apply(this, input) === expect) return;
-        else throw new Error("Test failed. " + input + " != " + expect);
-    }
-    return inner;
+function assertEqual(a, b) {
+    if (a == b) return;
+    else throw new Error("Test failed. " + a + " != " + b);
 }
 
-function add1(n) {
-    return n + 1;
-}
-
-var addTest = myCurriedAssertFunction(add1);
-makeWrapper(addTest)
-    (1034,            1035)
-    (34812,           34813)
-    (19.5,            20.5)
-    (23,              22)  // Error: Test failed. 23 != 22
-    (34,              35); // not executed
+makeWrapper(assertEqual)
+    (1034,     1035-1)
+    (-0,       +0)
+    ('str',    "str")
+    (23,       !!23)  // Error: Test failed. 23 != true
+    (56,       56.0); // not executed
 ```
 ### Object example with built in wrapper methods
 In this code, `pass()` transfers the wrapper from `myObject` to the object returned by the second call to `myObject.myOtherMethod()`.
