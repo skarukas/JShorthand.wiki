@@ -24,7 +24,7 @@ ___(myArr)
     .splice(0, 2);
 console.log(myArr);
 ```
-`[0.1, 1, 2, 3, 4, 6, 9]`
+`[0.1, 1, 2, 3, 4, 6, 9]`  
 Logging many messages:
 ```javascript
 ___(console.log)
@@ -62,20 +62,21 @@ ___(assertEqual)
     ('str',    "str")
     (23,       !!23)  // Error: Test failed. 23 != true
     (56,       56.0); // not executed
-```
-### Object example with built in wrapper methods
-In this code, `pass()` transfers the wrapper from `myObject` to the object returned by the second call to `myObject.myOtherMethod()`.
+```  
+Editing properties:
+
 ```javascript
-___(myObject)
-    .myMethod
-    (/* ...args */)
-    (/* ...args */)
-    .myOtherMethod     // this method returns a different object
-    (/* ...args */)
-    (/* ...args */)
-    .pass()            // now, calls refer to the object returned from myOtherMethod()
-    .otherObjectsMethod     
-    (/* ...args */)
-    (/* ...args */)
-    .val();            // the return value of otherObjectsMethod(), (unwrapped)
+var obj = {
+    foo: "foobar",
+    bar: 12
+}
+
+___(obj).set
+    ("foo", "foo")
+    ("bar", 12)
+    ("prop", 0);
+
+obj.foo; // "foo"
+obj.bar; // 12
+obj.prop; // 0
 ```
