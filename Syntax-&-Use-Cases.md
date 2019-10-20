@@ -1,6 +1,6 @@
 Modifying an array:
 ```javascript
-// const makeWrapper = require('jshorthand');
+// const ___ = require('jshorthand');
 
 // vanilla javascript
 var myArr = [6, 1, 2];
@@ -18,7 +18,7 @@ console.log(myArr);
 ```javascript
 // with wrapper
 var myArr = [6, 1, 2];
-makeWrapper(myArr)
+___(myArr)
     .push(9)(4)(3)(0.1)()()
     .sort()
     .splice(0, 2);
@@ -27,7 +27,7 @@ console.log(myArr);
 `[0.1, 1, 2, 3, 4, 6, 9]`
 Logging many messages:
 ```javascript
-makeWrapper(console.log)
+___(console.log)
     ("First Message")
     ("Second Message")
     ("Third message");
@@ -41,7 +41,7 @@ makeWrapper(console.log)
 
 Repeatedly calling a function with the same arguments:
 ```javascript
-makeWrapper(console.log)("Hello, World")()();
+___(console.log)("Hello, World")()();
 ```
 ```
 > Hello, World
@@ -56,7 +56,7 @@ function assertEqual(a, b) {
     else throw new Error("Test failed. " + a + " != " + b);
 }
 
-makeWrapper(assertEqual)
+___(assertEqual)
     (1034,     1035-1)
     (-0,       +0)
     ('str',    "str")
@@ -66,7 +66,7 @@ makeWrapper(assertEqual)
 ### Object example with built in wrapper methods
 In this code, `pass()` transfers the wrapper from `myObject` to the object returned by the second call to `myObject.myOtherMethod()`.
 ```javascript
-makeWrapper(myObject)
+___(myObject)
     .myMethod
     (/* ...args */)
     (/* ...args */)
