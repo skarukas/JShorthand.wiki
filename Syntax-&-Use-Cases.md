@@ -1,6 +1,6 @@
 Modifying an array:
 ```javascript
-// const ___ = require('jshorthand');
+// const ____ = require('jshorthand');
 
 // vanilla javascript
 var myArr = [6, 1, 2];
@@ -18,7 +18,7 @@ console.log(myArr);
 ```javascript
 // with wrapper
 var myArr = [6, 1, 2];
-___(myArr)
+____(myArr)
     .push(9)(4)(3)(0.1)()()
     .sort()
     .splice(0, 2);
@@ -27,7 +27,7 @@ console.log(myArr);
 `[0.1, 1, 2, 3, 4, 6, 9]`  
 Logging many messages:
 ```javascript
-___(console.log)
+____(console.log)
     ("First Message")
     ("Second Message")
     ("Third message");
@@ -41,7 +41,7 @@ ___(console.log)
 
 Repeatedly calling a function with the same arguments:
 ```javascript
-___(console.log)("Hello, World")()();
+____(console.log)("Hello, World")()();
 ```
 ```
 > Hello, World
@@ -56,7 +56,7 @@ function assertEqual(a, b) {
     else throw new Error("Test failed. " + a + " != " + b);
 }
 
-___(assertEqual)
+____(assertEqual)
     (1034,     1035-1)
     (-0,       +0)
     ('str',    "str")
@@ -71,7 +71,7 @@ var obj = {
     bar: 12
 }
 
-___(obj).set
+____(obj).set
     ("foo", "foo")
     ("bar", 12)
     ("prop", 0);
