@@ -17,7 +17,7 @@ Returns the value of a property named `propName`, provided the property is not a
 - The object last returned from a method
 - Built-in JShorthand fields
 
-**If `propName` is an instance of `Function`, it will be set as the current method and the `JShorthand` object will be returned rather than the function. In most cases it will immediately be invoked, as in `JShorthand.propName()`, so this doesn't tend to make a difference.*
+**If `propName` is an instance of `Function`, it will be set as the current method and the `JShorthand` object will be returned rather than the function. In most use cases it will immediately be invoked, as in `JShorthand.propName()`, so this doesn't tend to make a difference.*
 
 ***
 
