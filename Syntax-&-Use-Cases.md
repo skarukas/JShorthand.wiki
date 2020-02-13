@@ -52,8 +52,7 @@ ____(console.log)("Hello, World")()();
 Creating a table of test cases:
 ```javascript
 function assertEqual(a, b) {
-    if (a == b) return;
-    else throw new Error("Test failed. " + a + " != " + b);
+    if (a != b) throw new Error("Test failed. " + a + " != " + b);
 }
 
 ____(assertEqual)
